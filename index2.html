@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>asawa Men's Wear</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Sarabun', sans-serif;
+    background-color: #dcd3c6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* ✅ แก้ */
+    min-height: 100vh;
+}
+
+/* PAGE TRANSITION */
+body.fade-out {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+/* container */
+.container {
+    width: 1150px;
+    background: #efe5d6;
+    padding: 60px 70px 140px;
+    position: relative;
+    border: 6px solid #5c5147;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* inner border */
+.container::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px solid #b9ab99;
+}
+
+/* background */
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(#d9cfbf 2px, transparent 2px),
+        linear-gradient(#e8ddcd 1px, transparent 1px);
+    background-size: 50px 25px, 100% 25px;
+    opacity: 0.35;
+
+    /* ✅ กันบังคลิก */
+    pointer-events: none;
+}
+
+/* content */
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    text-align: center;
+    font-size: 42px;
+    font-weight: 800;
+    color: #3f3630;
+    margin-bottom: 30px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #3b332d;
+    margin-bottom: 28px;
+}
+
+/* NAV BUTTONS */
+.nav-buttons {
+    position: absolute;
+    bottom: 70px;
+    left: 0;
+    width: 100%;
+    padding: 0 80px;
+    display: flex;
+    justify-content: space-between;
+
+    /* ✅ กันโดนทับ */
+    z-index: 10;
+}
+
+/* ปุ่ม */
+.nav-btn {
+    background: #fff;
+    color: #000;
+    padding: 12px 26px;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    opacity: 0;
+}
+
+.nav-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* animation */
+.left-btn {
+    animation: slideLeft 0.8s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.right-btn {
+    animation: slideRight 0.8s ease forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes slideLeft {
+    from { transform: translateX(-60px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideRight {
+    from { transform: translateX(60px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* footer */
+.footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #8c8073;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+}
+
+.footer span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="content"> 
+        <h1>ประวัติร้านเสื้อผ้าผู้ชาย “asawa”</h1> 
+
+        <p>
+            ร้าน asawa (asawa Men's Wear) เกิดขึ้นจากแนวคิดที่ต้องการสร้างพื้นที่สำหรับผู้ชายที่ใส่ใจในสไตล์และความมั่นใจของตัวเอง 
+            เราเชื่อว่าการแต่งตัวไม่ใช่แค่เรื่องของเสื้อผ้า แต่เป็นการสะท้อนตัวตนและบุคลิกในแบบของแต่ละคน 
+            จึงคัดสรรเสื้อผ้าที่มีดีไซน์เรียบ เท่ และใส่ง่าย เหมาะกับทุกโอกาส ไม่ว่าจะเป็นลุควันสบาย ๆ หรือวันสำคัญ
+        </p>
+
+        <p>
+            asawa ถูกออกแบบให้เป็นร้านที่เข้าถึงง่าย แต่ยังคงความพรีเมียมในรายละเอียด ทั้งการจัดวางสินค้า โทนร้าน 
+            และการเลือกคอลเลกชันที่มีเอกลักษณ์ เพื่อให้ลูกค้าสามารถเลือกสไตล์ที่ใช่ได้อย่างมั่นใจ 
+            และสนุกกับการมิกซ์แอนด์แมตช์ในแบบของตัวเอง
+        </p>
+
+        <p>
+            เรายังให้ความสำคัญกับคุณภาพของเนื้อผ้าและความสบายในการสวมใส่ โดยคัดเลือกวัสดุอย่างพิถีพิถัน 
+            และใส่ใจในทุกขั้นตอน ตั้งแต่การออกแบบไปจนถึงการนำเสนอ เพื่อให้ทุกชิ้นไม่ใช่แค่ “เสื้อผ้า” 
+            แต่เป็นไอเทมที่ช่วยเสริมความมั่นใจให้กับผู้สวมใส่
+        </p>
+
+        <p>
+            asawa ไม่ได้เป็นเพียงร้านขายเสื้อผ้า แต่เป็นพื้นที่ที่รวมไลฟ์สไตล์ของผู้ชายยุคใหม่ 
+            ที่ต้องการความเรียบง่าย ดูดี และมีสไตล์ในแบบของตัวเอง ✨👔
+        </p>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="index1.html" class="nav-btn left-btn">← กลับหน้าแรก</a>
+        <a href="index3.html" class="nav-btn right-btn">ไปหน้า 3 →</a>
+    </div>
+
+    <div class="footer">
+        <span><div class="icon">🌐</div>www.asawa.com</span>
+        <span><div class="icon">📞</div>123-456-7890</span>
+    </div>
+
+</div>
+
+<script>
+document.querySelectorAll(".nav-btn").forEach(link => {
+    link.addEventListener("click", function(e) {
+
+        const url = this.getAttribute("href");
+        if (!url) return;
+
+        e.preventDefault();
+
+        document.body.classList.add("fade-out");
+
+        setTimeout(() => {
+            window.location.href = url;
+        }, 400);
+    });
+});
+</script>
+
+</body>
+</html>

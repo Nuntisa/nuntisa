@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asawa Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #2c2520;
+    font-family: 'Sarabun', sans-serif;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+
+/* fade in */
+body.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* layout */
+.container {
+    display: flex;
+    height: 100vh;
+    color: #fff;
+}
+
+/* LEFT */
+.left {
+    width: 38%;
+    padding: 70px 60px;
+    background: #3a2f27;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* brand */
+.brand-top {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    letter-spacing: 2px;
+    opacity: 0.7;
+}
+
+/* card */
+.card {
+    background: linear-gradient(145deg, #7a523a, #5a3b2a);
+    padding: 50px 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    animation: slideUp 0.8s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.card h2 {
+    font-size: 20px;
+    font-weight: 300;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.card h1 {
+    font-size: 72px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    font-family: 'Playfair Display', serif;
+}
+
+/* button */
+.btn {
+    background: #fff;
+    color: #000;
+    padding: 14px 28px;
+    display: inline-block;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* RIGHT */
+.right {
+    width: 62%;
+    position: relative;
+    background: #2c2520;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* image */
+.right img {
+    width: 65%;
+    max-width: 550px;
+    border-radius: 6px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* footer */
+.footer {
+    position: absolute;
+    bottom: 30px;
+    left: 40px;
+    font-size: 14px;
+    opacity: 0.7;
+    line-height: 1.6;
+}
+
+/* bottom brand */
+.brand-bottom {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    opacity: 0.5;
+    letter-spacing: 3px;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .left, .right {
+        width: 100%;
+    }
+
+    .left {
+        padding: 50px 30px;
+    }
+
+    .card h1 {
+        font-size: 48px;
+    }
+
+    .brand-bottom {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT -->
+    <div class="left">
+        <div class="brand-top">asawa</div>
+
+        <div class="card">
+            <h2>เจ้าของร้าน</h2>
+            <h1>อิคคิว</h1>
+            <a href="index2.html" class="btn">SHOP NOW</a>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+        <img src="a7d7f5da-754f-4a4a-94d2-800181a2ac6e (1).jpg" alt="profile">
+
+        <div class="footer">
+            www.asawa.com<br>
+            +123-456-7890
+        </div>
+
+        <div class="brand-bottom">asawa</div>
+    </div>
+
+</div>
+
+<script>
+// fade in ตอนโหลด
+window.addEventListener("load", () => {
+    document.body.classList.add("fade-in");
+});
+
+// ✅ ดักเฉพาะปุ่ม
+document.querySelectorAll(".btn").forEach(link => {
+    link.addEventListener("click", function(e) {
+
+        const url = this.getAttribute("href");
+        if (!url) return;
+
+        e.preventDefault();
+
+        document.body.classList.remove("fade-in");
+        document.body.style.opacity = "0";
+        document.body.style.transform = "translateY(20px)";
+
+        setTimeout(() => {
+            window.location.href = url;
+        }, 400);
+    });
+});
+</script>
+
+</body>
+</html>

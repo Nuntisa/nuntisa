@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Asawa Page 3</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: #2c2c2c;
+    font-family: 'Sarabun', sans-serif;
+    overflow: hidden;
+}
+
+/* transition */
+body.fade-out {
+    opacity: 0;
+    transform: scale(0.98);
+    transition: 0.5s;
+}
+
+/* GRID */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    height: 100vh;
+}
+
+/* image blocks */
+.block {
+    position: relative;
+    overflow: hidden;
+}
+
+.block img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* overlay grey box */
+.overlay {
+    position: absolute;
+    background: #5a5a5a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* HOME */
+.home {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    letter-spacing: 2px;
+}
+
+/* ideas */
+.ideas {
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 30%;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-style: italic;
+}
+
+/* vertical text */
+.vertical-text {
+    position: absolute;
+    bottom: 20px;
+    left: 10px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 48px;
+    color: white;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+/* circles */
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 5;
+}
+
+.c1 { width: 40px; height: 40px; background: #555; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.c2 { width: 30px; height: 30px; background: #b89b7a; top: 65%; left: 50%; transform: translate(-50%, -50%); }
+.c3 { width: 25px; height: 25px; background: #999; top: 20%; right: 10%; }
+.c4 { width: 25px; height: 25px; background: #ccc; bottom: 20%; right: 15%; }
+
+/* nav buttons */
+.nav-buttons {
+    position: fixed;
+    bottom: 40px;
+    width: 100%;
+    padding: 0 60px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.nav-btn {
+    background: #fff;
+    color: #000;
+    padding: 12px 26px;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    opacity: 0;
+}
+
+.nav-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* slide */
+.left-btn {
+    animation: slideLeft 0.8s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.right-btn {
+    animation: slideRight 0.8s ease forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes slideLeft {
+    from { transform: translateX(-60px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideRight {
+    from { transform: translateX(60px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- col 1 -->
+    <div class="block">
+        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+        <div class="vertical-text">ASAWA</div>
+    </div>
+
+    <!-- col 2 -->
+    <div class="block">
+        <img src="./23374bc4-7fdc-48b4-80c9-9a66d29a4442.jpg">
+        <div class="overlay home">HOME</div>
+    </div>
+
+    <!-- col 3 -->
+    <div class="block">
+        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf">
+    </div>
+
+    <!-- col 4 -->
+    <div class="block">
+        <img src="man-shorts-summer-fashion-photoshoot-close-up.jpg">
+        <div class="overlay ideas">ideas</div>
+    </div>
+
+</div>
+
+<!-- nav -->
+<div class="nav-buttons">
+    <a href="index2.html" class="nav-btn left-btn">← ย้อนกลับ</a>
+    <a href="index4.html" class="nav-btn right-btn">ไปหน้า 4 →</a>
+</div>
+
+<script>
+document.querySelectorAll(".nav-btn").forEach(link => {
+    link.addEventListener("click", function(e) {
+        const url = this.getAttribute("href");
+
+        e.preventDefault();
+        document.body.classList.add("fade-out");
+
+        setTimeout(() => {
+            window.location.href = url;
+        }, 400);
+    });
+});
+</script>
+
+</body>
+</html>
